@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franchise Grade | AI Vision Board</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F7F8FC;
+    color: #1a1a2e;
+    padding: 30px;
+    max-width: 1640px;
+    margin: 0 auto;
+  }
+
+  /* ===== HEADER ===== */
+  .board-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .board-header h1 {
+    font-size: 42px;
+    font-weight: 900;
+    color: #1a1a2e;
+    letter-spacing: -1px;
+  }
+  .board-header h1 span { color: #0A2463; }
+  .board-header p {
+    font-size: 16px;
+    color: #6B7280;
+    margin-top: 8px;
+    font-weight: 400;
+  }
+
+  /* ===== SECTION TITLES ===== */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #9CA3AF;
+    margin-bottom: 16px;
+  }
+
+  /* ===== VISION ROW ===== */
+  .vision-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .vision-card {
+    flex: 1;
+    background: linear-gradient(135deg, #0A2463, #1B4B8A);
+    border-radius: 16px;
+    padding: 32px;
+    color: white;
+  }
+  .vision-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  .vision-card p { font-size: 14px; opacity: 0.9; line-height: 1.6; }
+
+  .problem-card {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    border: 2px solid #FCA5A5;
+  }
+  .problem-card h2 { font-size: 20px; font-weight: 700; color: #DC2626; margin-bottom: 12px; }
+  .problem-card ul { list-style: none; }
+  .problem-card li {
+    font-size: 13px;
+    padding: 6px 0;
+    color: #4B5563;
+    border-bottom: 1px solid #F3F4F6;
+  }
+  .problem-card li::before { content: "✕ "; color: #DC2626; font-weight: 700; }
+
+  .solution-card {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    border: 2px solid #86EFAC;
+  }
+  .solution-card h2 { font-size: 20px; font-weight: 700; color: #16A34A; margin-bottom: 12px; }
+  .solution-card ul { list-style: none; }
+  .solution-card li {
+    font-size: 13px;
+    padding: 6px 0;
+    color: #4B5563;
+    border-bottom: 1px solid #F3F4F6;
+  }
+  .solution-card li::before { content: "✓ "; color: #16A34A; font-weight: 700; }
+
+  /* ===== ARCHITECTURE SECTION ===== */
+  .architecture {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .architecture h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 32px;
+    text-align: center;
+    color: #1a1a2e;
+  }
+
+  .arch-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Top triggers row */
+  .triggers-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .trigger-badge {
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #92400E;
+    text-align: center;
+  }
+
+  .arrow-down {
+    width: 2px;
+    height: 28px;
+    background: #D1D5DB;
+    position: relative;
+    margin: 0 auto;
+  }
+  .arrow-down::after {
+    content: "▼";
+    position: absolute;
+    bottom: -10px;
+    left: -6px;
+    color: #D1D5DB;
+    font-size: 14px;
+  }
+
+  /* Orchestrator */
+  .orchestrator-box {
+    background: linear-gradient(135deg, #0A1929, #0A2463);
+    border-radius: 14px;
+    padding: 20px 40px;
+    color: white;
+    text-align: center;
+    margin: 8px 0;
+    min-width: 320px;
+  }
+  .orchestrator-box h3 { font-size: 16px; font-weight: 700; }
+  .orchestrator-box .sub { font-size: 11px; opacity: 0.7; margin-top: 4px; }
+
+  /* Agent grid */
+  .agents-grid {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 8px 0;
+    max-width: 1100px;
+  }
+  .agent-card {
+    width: 148px;
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 2px solid;
+    background: white;
+  }
+  .agent-card .icon { font-size: 28px; margin-bottom: 8px; }
+  .agent-card h4 { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .agent-card p { font-size: 10px; color: #6B7280; line-height: 1.4; }
+  .agent-card .llm-hint { font-size: 9px; color: #9CA3AF; margin-top: 6px; font-style: italic; }
+
+  .agent-copy { border-color: #2E5FA1; }
+  .agent-copy .icon { color: #0A2463; }
+  .agent-chat { border-color: #34D399; }
+  .agent-chat .icon { color: #059669; }
+  .agent-data { border-color: #F59E0B; }
+  .agent-data .icon { color: #D97706; }
+  .agent-recovery { border-color: #F87171; }
+  .agent-recovery .icon { color: #DC2626; }
+  .agent-strategy { border-color: #4A7DB8; }
+  .agent-strategy .icon { color: #1B4B8A; }
+  .agent-workflow { border-color: #60A5FA; }
+  .agent-workflow .icon { color: #2563EB; }
+
+  /* Knowledge base */
+  .kb-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin: 8px 0;
+    flex-wrap: wrap;
+  }
+  .kb-box {
+    background: linear-gradient(135deg, #0F766E, #14B8A6);
+    border-radius: 14px;
+    padding: 18px 24px;
+    color: white;
+    text-align: center;
+    min-width: 200px;
+    flex: 1;
+    max-width: 320px;
+  }
+  .kb-box h4 { font-size: 13px; font-weight: 700; }
+  .kb-box p { font-size: 10px; opacity: 0.8; margin-top: 4px; }
+
+  /* Sources */
+  .sources-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .source-pill {
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #4B5563;
+  }
+
+  /* Output channels */
+  .output-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .output-pill {
+    background: #DBEAFE;
+    border: 1px solid #93C5FD;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1E40AF;
+  }
+
+  .arrow-up {
+    width: 2px;
+    height: 28px;
+    background: #D1D5DB;
+    position: relative;
+    margin: 0 auto;
+  }
+  .arrow-up::after {
+    content: "▲";
+    position: absolute;
+    top: -12px;
+    left: -6px;
+    color: #D1D5DB;
+    font-size: 14px;
+  }
+
+  .bidirectional {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #9CA3AF;
+    font-size: 11px;
+    margin: 4px 0;
+  }
+  .bidirectional .line {
+    width: 60px;
+    height: 1px;
+    background: #D1D5DB;
+  }
+
+  /* ===== PHASES ROW ===== */
+  .phases-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .phase-card {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+  .phase-1a::before { background: linear-gradient(90deg, #0A2463, #2E5FA1); }
+  .phase-1b::before { background: linear-gradient(90deg, #DC2626, #F87171); }
+  .phase-2::before { background: linear-gradient(90deg, #1B4B8A, #5B8CC4); }
+
+  .phase-card .phase-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .phase-1a .phase-tag { background: #E8EEF6; color: #0A2463; }
+  .phase-1b .phase-tag { background: #FEF2F2; color: #B91C1C; }
+  .phase-2 .phase-tag { background: #EDF2F8; color: #0A2463; }
+
+  .phase-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+  .phase-card .initiative {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #F3F4F6;
+    font-size: 13px;
+    color: #374151;
+  }
+  .phase-card .initiative .num {
+    background: #F3F4F6;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #6B7280;
+    flex-shrink: 0;
+  }
+  .phase-card .initiative.critical .num {
+    background: #FEE2E2;
+    color: #DC2626;
+  }
+
+  /* ===== WHAT WE NEED ===== */
+  .needs-section {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .needs-section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .needs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .need-card {
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+  }
+  .need-card .icon { font-size: 32px; margin-bottom: 10px; }
+  .need-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .need-card p { font-size: 12px; color: #6B7280; line-height: 1.5; }
+  .need-infra { background: #E8EEF6; border: 1px solid #C7D2FE; }
+  .need-data { background: #FEF3C7; border: 1px solid #FDE68A; }
+  .need-team { background: #F0FDF4; border: 1px solid #BBF7D0; }
+  .need-process { background: #FDF2F8; border: 1px solid #FBCFE8; }
+
+  /* ===== ROADMAP ===== */
+  .roadmap {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .roadmap h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .timeline {
+    display: flex;
+    position: relative;
+    gap: 0;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0A2463, #1B4B8A, #1B4B8A);
+    z-index: 0;
+  }
+  .timeline-item {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 0 8px;
+  }
+  .timeline-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #0A2463;
+    margin: 0 auto 10px;
+  }
+  .timeline-item:nth-child(3) .timeline-dot,
+  .timeline-item:nth-child(4) .timeline-dot { border-color: #1B4B8A; }
+  .timeline-item:nth-child(5) .timeline-dot,
+  .timeline-item:nth-child(6) .timeline-dot { border-color: #1B4B8A; }
+
+  .timeline-content {
+    background: #F9FAFB;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 8px;
+  }
+  .timeline-content h4 { font-size: 12px; font-weight: 700; color: #1a1a2e; }
+  .timeline-content p { font-size: 10px; color: #6B7280; margin-top: 4px; line-height: 1.4; }
+  .timeline-week {
+    font-size: 10px;
+    font-weight: 700;
+    color: #0A2463;
+    margin-bottom: 2px;
+  }
+
+  /* ===== LLM RESEARCH NOTES ===== */
+  .research-strip {
+    background: linear-gradient(135deg, #0A1929, #0A2463);
+    border-radius: 16px;
+    padding: 28px 36px;
+    margin-bottom: 40px;
+    color: white;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .research-strip h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; white-space: nowrap; }
+  .research-strip .note {
+    font-size: 12px;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .research-strip .examples {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .research-strip .ex-pill {
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  /* ===== VOICE & TONE ===== */
+  .voice-section {
+    background: white;
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 40px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border-left: 5px solid #0A2463;
+  }
+  .voice-section h2 { font-size: 20px; font-weight: 800; margin-bottom: 20px; }
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .voice-box {
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .voice-box h4 { font-size: 12px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .voice-box p { font-size: 11px; color: #374151; line-height: 1.5; }
+  .voice-box .example {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(0,0,0,0.04);
+    border-radius: 8px;
+    font-size: 11px;
+    font-style: italic;
+    color: #4B5563;
+    line-height: 1.5;
+  }
+  .voice-box .example strong { font-style: normal; color: #1a1a2e; }
+  .v-do { background: #F0FDF4; border: 1px solid #86EFAC; }
+  .v-dont { background: #FEF2F2; border: 1px solid #FECACA; }
+  .v-tone { background: #EFF6FF; border: 1px solid #93C5FD; }
+
+  /* ===== QUICK WINS ===== */
+  .quickwins {
+    background: white;
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 40px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border: 2px solid #34D399;
+  }
+  .quickwins h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .quickwins h2 span { color: #059669; }
+  .quickwins .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #6B7280;
+    margin-bottom: 24px;
+  }
+  .qw-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .qw-card {
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+  }
+  .qw-card .qw-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .qw-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .qw-card p { font-size: 11px; color: #4B5563; line-height: 1.5; }
+  .qw-card .qw-tool { font-size: 10px; color: #9CA3AF; margin-top: 8px; font-weight: 500; }
+  .qw-card .qw-time { font-size: 10px; color: #059669; font-weight: 600; margin-top: 4px; }
+  .qw-card .qw-flow {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(0,0,0,0.03);
+    border-radius: 8px;
+    font-size: 10px;
+    color: #374151;
+    line-height: 1.6;
+  }
+  .qw-card .qw-flow strong { color: #059669; }
+
+  .qw-hubspot { background: #FFF7ED; border: 1px solid #FDBA74; }
+  .qw-hubspot .qw-tag { background: #FED7AA; color: #9A3412; }
+  .qw-sms { background: #F0FDF4; border: 1px solid #86EFAC; }
+  .qw-sms .qw-tag { background: #BBF7D0; color: #166534; }
+  .qw-email { background: #EFF6FF; border: 1px solid #93C5FD; }
+  .qw-email .qw-tag { background: #BFDBFE; color: #1E40AF; }
+  .qw-workflow { background: #EDF2F8; border: 1px solid #9DB8D9; }
+  .qw-workflow .qw-tag { background: #B8D0E8; color: #0A2463; }
+  .qw-chat { background: #ECFDF5; border: 1px solid #6EE7B7; }
+  .qw-chat .qw-tag { background: #A7F3D0; color: #065F46; }
+  .qw-analytics { background: #FEF2F2; border: 1px solid #FECACA; }
+  .qw-analytics .qw-tag { background: #FECACA; color: #991B1B; }
+
+  /* ===== ORCHESTRATOR DIAGRAM ===== */
+  .orch-diagram {
+    background: white;
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 40px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .orch-diagram h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; text-align: center; }
+  .orch-diagram .orch-sub { font-size: 12px; color: #6B7280; text-align: center; margin-bottom: 28px; }
+
+  .orch-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .orch-event-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .orch-event {
+    width: 110px;
+    padding: 10px 8px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 600;
+    background: #FEF3C7;
+    border: 1.5px solid #F59E0B;
+    color: #92400E;
+  }
+
+  .orch-arrow {
+    width: 2px;
+    height: 24px;
+    background: #6B7280;
+    margin: 0 auto;
+    position: relative;
+  }
+  .orch-arrow::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: -4px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #6B7280;
+  }
+
+  .orch-core {
+    background: linear-gradient(135deg, #0A1929, #0A2463);
+    border-radius: 16px;
+    padding: 16px 32px;
+    color: white;
+    text-align: center;
+    max-width: 550px;
+    width: 100%;
+  }
+  .orch-core h3 { font-size: 14px; font-weight: 800; letter-spacing: 0.5px; }
+  .orch-core-tasks {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .orch-core-task {
+    background: rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .orch-branch-row {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    position: relative;
+  }
+  .orch-branch-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: #6B7280;
+  }
+  .orch-branch {
+    flex: 1;
+    max-width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .orch-branch-line {
+    width: 2px;
+    height: 20px;
+    background: #6B7280;
+  }
+  .orch-agent-box {
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    width: 140px;
+    border: 2px solid;
+    background: white;
+  }
+  .orch-agent-box .orch-icon { font-size: 20px; margin-bottom: 4px; }
+  .orch-agent-box h5 { font-size: 10px; font-weight: 700; }
+  .orch-agent-box p { font-size: 8px; color: #6B7280; margin-top: 2px; }
+
+  .orch-output-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .orch-output {
+    background: #DBEAFE;
+    border: 1px solid #93C5FD;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #1E40AF;
+    text-align: center;
+  }
+
+  .orch-feedback-loop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .orch-feedback-box {
+    background: #FEF3C7;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #92400E;
+    text-align: center;
+  }
+  .orch-feedback-arrow {
+    font-size: 14px;
+    color: #D97706;
+  }
+
+  /* ===== MIRO-FRIENDLY PRINT ===== */
+  @media print {
+    body { padding: 20px; background: white; max-width: none; }
+    .board-footer { display: none; }
+  }
+
+  /* ===== FOOTER ===== */
+  .board-footer {
+    text-align: center;
+    color: #9CA3AF;
+    font-size: 12px;
+    padding: 20px 0;
+  }
+
+  /* connector lines visual */
+  .connector-label {
+    text-align: center;
+    font-size: 10px;
+    color: #9CA3AF;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 4px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="board-header">
+  <h1><span>Franchise Grade</span> | AI Agents Vision Board</h1>
+  <p>Automating the franchise investment journey with intelligent agents</p>
+</div>
+
+<!-- ===== ROW 1: VISION / PROBLEM / SOLUTION ===== -->
+<div class="section-label">Why we're doing this</div>
+<div class="vision-row">
+  <div class="vision-card">
+    <h2>The Vision</h2>
+    <p>Build an AI-powered ecosystem that automates Franchise Grade's key processes, from attracting leads to recovering lost deals, so we can scale without scaling headcount.</p>
+    <p style="margin-top:16px; font-weight:600;">Goal: Become the central intelligence and acquisition platform for the franchise industry.</p>
+  </div>
+  <div class="problem-card">
+    <h2>Problems Today</h2>
+    <ul>
+      <li>Dead database with thousands of cold leads, no systematic reactivation</li>
+      <li>Manual email & SMS outreach; slow, inconsistent, not scalable</li>
+      <li>No website chat, so visitors leave without converting</li>
+      <li>Lost deals go silent; no feedback loop, no recovery process</li>
+      <li>No visibility into what's working and what's not</li>
+      <li>Inconsistent content creation across social, emails, and PDFs</li>
+      <li>HubSpot workflows are basic, not leveraging AI capabilities</li>
+    </ul>
+  </div>
+  <div class="solution-card">
+    <h2>AI-Powered Solution</h2>
+    <ul>
+      <li>Specialized AI agents that handle specific tasks 24/7</li>
+      <li>Automated, personalized outreach at scale (SMS, email, chat)</li>
+      <li>AI chatbot on website qualifying visitors and booking meetings</li>
+      <li>Automated close-lost analysis with strategic re-engagement</li>
+      <li>Real-time tracking and analytics dashboards</li>
+      <li>AI-generated content: emails, social posts, PDFs, templates</li>
+      <li>Intelligent HubSpot workflows triggered by AI insights</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== ROW 2: SYSTEM ARCHITECTURE ===== -->
+<div class="section-label">How the system works</div>
+<div class="architecture">
+  <h2>Multi-Agent System Architecture</h2>
+  <div class="arch-flow">
+
+    <!-- Triggers -->
+    <div class="triggers-row">
+      <div class="trigger-badge">HubSpot Event<br><small>deal change, form submit</small></div>
+      <div class="trigger-badge">Scheduled Task<br><small>daily, weekly cadence</small></div>
+      <div class="trigger-badge">User Request<br><small>advisor, marketing team</small></div>
+      <div class="trigger-badge">Website Visitor<br><small>chat initiated</small></div>
+    </div>
+
+    <div class="arrow-down"></div>
+
+    <!-- Orchestrator -->
+    <div class="orchestrator-box">
+      <h3>ORCHESTRATOR AGENT</h3>
+      <div class="sub">Routes tasks to the right specialist, validates quality, and handles errors</div>
+    </div>
+
+    <div class="connector-label">delegates to</div>
+
+    <!-- Agents -->
+    <div class="agents-grid">
+      <div class="agent-card agent-copy">
+        <div class="icon">✍️</div>
+        <h4>Copywriting Agent</h4>
+        <p>Emails, SMS, social posts, PDF content, A/B variants</p>
+        <div class="llm-hint">e.g. Claude Sonnet</div>
+      </div>
+      <div class="agent-card agent-chat">
+        <div class="icon">💬</div>
+        <h4>Chatbot Agent</h4>
+        <p>Website chat, lead qualification, franchise recommendations</p>
+        <div class="llm-hint">e.g. GPT-4o</div>
+      </div>
+      <div class="agent-card agent-data">
+        <div class="icon">📊</div>
+        <h4>Data Analyst Agent</h4>
+        <p>Lead scoring, deal analysis, performance dashboards</p>
+        <div class="llm-hint">e.g. Gemini Pro</div>
+      </div>
+      <div class="agent-card agent-recovery">
+        <div class="icon">🔄</div>
+        <h4>Sales Recovery Agent</h4>
+        <p>Close-lost analysis, feedback, re-engagement campaigns</p>
+        <div class="llm-hint">e.g. Claude Sonnet</div>
+      </div>
+      <div class="agent-card agent-strategy">
+        <div class="icon">🧠</div>
+        <h4>Strategist Agent</h4>
+        <p>Campaign planning, A/B tests, channel optimization</p>
+        <div class="llm-hint">e.g. Claude Opus</div>
+      </div>
+      <div class="agent-card agent-workflow">
+        <div class="icon">⚙️</div>
+        <h4>Workflow Builder</h4>
+        <p>HubSpot automations, sequences, triggers, forms</p>
+        <div class="llm-hint">e.g. Claude Sonnet</div>
+      </div>
+    </div>
+
+    <div class="connector-label">all agents query</div>
+
+    <!-- Knowledge Base -->
+    <div class="kb-row">
+      <div class="kb-box">
+        <h4>Vector Database</h4>
+        <p>Semantic search across all company knowledge</p>
+      </div>
+      <div class="kb-box">
+        <h4>Knowledge Graph</h4>
+        <p>Franchise ↔ Candidate ↔ Advisor relationships</p>
+      </div>
+      <div class="kb-box">
+        <h4>RAG Pipeline</h4>
+        <p>Hybrid search + reranking for accurate context</p>
+      </div>
+    </div>
+
+    <div class="connector-label">fed by</div>
+
+    <!-- Sources -->
+    <div class="sources-row">
+      <div class="source-pill">📋 HubSpot CRM</div>
+      <div class="source-pill">📁 SharePoint</div>
+      <div class="source-pill">🌐 Website</div>
+      <div class="source-pill">📄 FDD Database</div>
+      <div class="source-pill">📧 Email Templates</div>
+      <div class="source-pill">🎨 Brand Guidelines</div>
+    </div>
+
+    <div style="height:24px"></div>
+    <div class="connector-label">agents deliver to</div>
+
+    <!-- Outputs -->
+    <div class="output-row">
+      <div class="output-pill">📱 SMS Messages</div>
+      <div class="output-pill">📧 Email Sequences</div>
+      <div class="output-pill">💬 Website Chat</div>
+      <div class="output-pill">📊 Dashboards</div>
+      <div class="output-pill">📝 HubSpot Workflows</div>
+      <div class="output-pill">📱 Social Media</div>
+      <div class="output-pill">📄 PDF Lead Magnets</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== ROW 3: LLM RESEARCH NOTES ===== -->
+<div class="section-label">Research note</div>
+<div class="research-strip">
+  <div>
+    <h3>Multi-LLM Strategy</h3>
+    <div class="note">
+      Each agent uses the best LLM for its specific task. This optimizes both quality and cost.
+      Not every task needs the most expensive model; we route intelligently.
+    </div>
+    <div class="examples">
+      <div class="ex-pill">Claude → best for copywriting & reasoning</div>
+      <div class="ex-pill">GPT-4o → best for fast chatbots</div>
+      <div class="ex-pill">Gemini → best for data analysis</div>
+      <div class="ex-pill">Midjourney → best for visuals</div>
+    </div>
+  </div>
+  <div style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 32px;">
+    <h3>Framework</h3>
+    <div class="note">
+      Built on LangGraph for workflow orchestration + Claude Agent SDK for tool-use agents.
+      All agents share a unified knowledge base via RAG so they stay aligned with company data.
+    </div>
+    <div class="examples">
+      <div class="ex-pill">LangGraph → workflow graphs</div>
+      <div class="ex-pill">Pinecone → vector storage</div>
+      <div class="ex-pill">Neo4j → relationship mapping</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ROW 4: PHASES ===== -->
+<div class="section-label">What we're building</div>
+<div class="phases-row">
+  <!-- Phase 1A -->
+  <div class="phase-card phase-1a">
+    <div class="phase-tag">Phase 1A: Now</div>
+    <h3>Early Stage Automation</h3>
+    <div class="initiative critical"><div class="num">1</div> Dead database SMS reactivation with personalized hooks</div>
+    <div class="initiative critical"><div class="num">2</div> Marketing email sequences for nurture + education</div>
+    <div class="initiative critical"><div class="num">3</div> AI chatbot on website to qualify, recommend, and book meetings</div>
+    <div class="initiative critical"><div class="num">4</div> HubSpot workflow automation for lead routing & scoring</div>
+    <div class="initiative"><div class="num">5</div> Email template library, on-brand and tested</div>
+    <div class="initiative"><div class="num">6</div> Social media content with AI-generated posts + visuals</div>
+    <div class="initiative"><div class="num">7</div> PDF lead magnets like guides and checklists as hooks</div>
+    <div class="initiative critical"><div class="num">8</div> Tracking & analytics to know what works and what doesn't</div>
+  </div>
+
+  <!-- Phase 1B -->
+  <div class="phase-card phase-1b">
+    <div class="phase-tag">Phase 1B: Now</div>
+    <h3>Close Lost Recovery</h3>
+    <div class="initiative critical"><div class="num">1</div> Deal loss analysis covering patterns, reasons, and objections</div>
+    <div class="initiative critical"><div class="num">2</div> Executive feedback emails, personal outreach from leadership</div>
+    <div class="initiative critical"><div class="num">3</div> Loss reason feedback forms for structured data collection</div>
+    <div class="initiative"><div class="num">4</div> Strategic SMS follow-up, care-based, not salesy</div>
+    <div class="initiative"><div class="num">5</div> Re-engagement sequences by loss reason segment</div>
+    <div class="initiative"><div class="num">6</div> Win-back triggers to detect renewed interest signals</div>
+    <div class="initiative"><div class="num">7</div> Recovery dashboard to track what's working</div>
+    <div style="margin-top:16px; padding:12px; background:#FEF2F2; border-radius:10px;">
+      <div style="font-size:11px; font-weight:700; color:#991B1B; margin-bottom:6px;">Recovery by Loss Reason</div>
+      <div style="font-size:10px; color:#6B7280; line-height:1.6;">
+        Competitor → differentiation content (30d wait)<br>
+        Budget → ROI proof + new fiscal year (60-90d)<br>
+        Timing → nurture + seasonal triggers (45d)<br>
+        No decision → social proof + urgency (30d)<br>
+        Poor experience → executive apology (14d)
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase-card phase-2">
+    <div class="phase-tag">Phase 2: Coming Soon</div>
+    <h3>Full Journey Automation</h3>
+    <div class="initiative"><div class="num">→</div> Advisor pipeline automation with AI-assisted qualification & recommendation</div>
+    <div class="initiative"><div class="num">→</div> Deal progression, automated stage management & follow-ups</div>
+    <div class="initiative"><div class="num">→</div> Franchise matching engine, AI matching candidates to brands</div>
+    <div class="initiative"><div class="num">→</div> FDD analysis, automated extraction & benchmarking from 3,000+ FDDs</div>
+    <div class="initiative"><div class="num">→</div> AI reporting with automated insights, dashboards & performance reports</div>
+    <div class="initiative"><div class="num">→</div> Internal ops like meeting summaries and task management</div>
+    <div style="margin-top:16px; padding:12px; background:#EDF2F8; border-radius:10px;">
+      <div style="font-size:11px; font-weight:700; color:#0A2463; margin-bottom:4px;">The Big Picture</div>
+      <div style="font-size:10px; color:#6B7280; line-height:1.6;">
+        Automate the full 6-stage buyer journey:<br>
+        Engage → Educate → Research → Evaluate → Justify → Purchase
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VOICE & TONE STRATEGY ===== -->
+<div class="section-label">Brand voice & messaging strategy for AI</div>
+<div class="voice-section">
+  <h2>Voice, Tone & Messaging Strategy</h2>
+  <div class="voice-grid">
+    <div class="voice-box v-tone">
+      <h4>Brand Voice</h4>
+      <p><strong>Knowledgeable friend, not a salesperson.</strong> We guide, educate, and empower, never push. Data-driven but warm. Expert but accessible. Confident but not arrogant.</p>
+      <div class="example">
+        <strong>Tone by channel:</strong><br>
+        SMS → Casual, conversational, short<br>
+        Email → Professional, educational, warm<br>
+        Chat → Friendly, helpful, quick<br>
+        Social → Inspiring, data-backed, shareable<br>
+        Feedback → Humble, genuine, caring
+      </div>
+    </div>
+    <div class="voice-box v-do">
+      <h4>Always Do</h4>
+      <p>Lead with value and education. Use data and insights. Ask questions. Personalize by name + interest. Reference their specific franchise goals. Be concise. End with one clear next step.</p>
+      <div class="example">
+        <strong>Example SMS:</strong><br>
+        "Hi {{first_name}}, just saw some interesting data on {{franchise_interest}} franchises, avg ROI is up 12% this year. Want me to send you the breakdown?"
+      </div>
+    </div>
+    <div class="voice-box v-dont">
+      <h4>Never Do</h4>
+      <p>Don't be pushy or "salesy." No fake urgency. No "limited time offers." No generic mass messages. Don't assume they're ready to buy. Don't overwhelm with too much info at once.</p>
+      <div class="example">
+        <strong>Bad example:</strong><br>
+        "ACT NOW! Exclusive franchise opportunities available for a LIMITED TIME. Don't miss out on the deal of a lifetime!!!"
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUICK WINS: MICRO-AUTOMATIONS ===== -->
+<div class="section-label">Start now, micro-automations you can deploy this week</div>
+<div class="quickwins">
+  <h2><span>Quick Wins</span>, Real Automations to Deploy Now</h2>
+  <p class="subtitle">Small, automated workflows using HubSpot Breeze + existing tools; each one runs on autopilot once set up</p>
+
+  <div class="qw-grid">
+
+    <div class="qw-card qw-hubspot">
+      <div class="qw-tag">Breeze + SMS</div>
+      <h4>Dead Lead Reactivation (Auto)</h4>
+      <p>Breeze sends 1 personalized SMS → if they reply, auto-trigger a follow-up message with a link to book a call.</p>
+      <div class="qw-flow">
+        <strong>Flow:</strong> Contact inactive 90d+ → Breeze drafts SMS → Auto-send → Reply detected → Auto-send booking link → Notify advisor
+      </div>
+      <div class="qw-tool">HubSpot Breeze + SMS + Workflows</div>
+      <div class="qw-time">Setup: 2h | Runs: Autopilot</div>
+    </div>
+
+    <div class="qw-card qw-email">
+      <div class="qw-tag">Breeze + Email</div>
+      <h4>Welcome Drip (3 emails, auto)</h4>
+      <p>New lead fills form → Breeze auto-sends welcome email → Day 3: educational content → Day 7: franchise quiz CTA. All personalized by interest.</p>
+      <div class="qw-flow">
+        <strong>Flow:</strong> Form submit → Email 1: "Welcome, here's what we do" → Wait 3d → Email 2: "Top 5 things to know" → Wait 4d → Email 3: "Take the franchise quiz"
+      </div>
+      <div class="qw-tool">HubSpot Sequences + Breeze Content</div>
+      <div class="qw-time">Setup: 3h | Runs: Autopilot</div>
+    </div>
+
+    <div class="qw-card qw-workflow">
+      <div class="qw-tag">Workflow</div>
+      <h4>Close-Lost Auto-Feedback Loop</h4>
+      <p>Deal → Closed Lost → Wait 14d → Auto-send personal email from CEO → If no response in 7d → Send SMS check-in → Log all responses to deal.</p>
+      <div class="qw-flow">
+        <strong>Flow:</strong> Deal stage = Closed Lost → Delay 14d → CEO email: "What could we improve?" → No open in 7d? → SMS: "Hi {{name}}, just checking in..." → Response → Log to CRM
+      </div>
+      <div class="qw-tool">HubSpot Workflows + Forms + SMS</div>
+      <div class="qw-time">Setup: 3h | Runs: Autopilot</div>
+    </div>
+
+    <div class="qw-card qw-chat">
+      <div class="qw-tag">Breeze Chat</div>
+      <h4>Website Greeter + Qualifier</h4>
+      <p>Visitor lands on site → Breeze chat pops after 30s → Asks 3 qualifying questions → If qualified, auto-books meeting with advisor. If not, sends educational PDF.</p>
+      <div class="qw-flow">
+        <strong>Flow:</strong> Page visit → Chat: "Looking to invest in a franchise?" → Q1: Budget range → Q2: Timeline → Q3: Location → Qualified? → Book meeting / Send PDF
+      </div>
+      <div class="qw-tool">HubSpot Breeze Customer Agent</div>
+      <div class="qw-time">Setup: 4h | Runs: 24/7</div>
+    </div>
+
+    <div class="qw-card qw-sms">
+      <div class="qw-tag">SMS + Workflow</div>
+      <h4>Hot Lead Instant Response</h4>
+      <p>Lead score crosses threshold → Instant SMS from advisor: "Hey {{name}}, I noticed you've been exploring franchises, want to hop on a quick call?" → Auto-assign to advisor.</p>
+      <div class="qw-flow">
+        <strong>Flow:</strong> Lead score > 50 → Auto-SMS within 5 min → Create task for advisor → If reply → Notify advisor instantly → If no reply in 48h → Email follow-up
+      </div>
+      <div class="qw-tool">HubSpot Lead Scoring + Workflows + SMS</div>
+      <div class="qw-time">Setup: 2h | Runs: Autopilot</div>
+    </div>
+
+    <div class="qw-card qw-email">
+      <div class="qw-tag">Breeze + Email</div>
+      <h4>Re-engage by Loss Reason (Auto)</h4>
+      <p>Segment close-lost by reason → Auto-enroll in tailored 3-email sequence. Budget → ROI content. Competitor → differentiation. Timing → "when you're ready."</p>
+      <div class="qw-flow">
+        <strong>Flow:</strong> Closed Lost + reason = Budget → Sequence A (ROI) | reason = Competitor → Sequence B (why us) | reason = Timing → Sequence C (stay in touch)
+      </div>
+      <div class="qw-tool">HubSpot Workflows + Sequences + Breeze</div>
+      <div class="qw-time">Setup: 4h | Runs: Autopilot</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== ORCHESTRATOR VISUAL DIAGRAM ===== -->
+<div class="section-label">How the orchestrator works</div>
+<div class="orch-diagram">
+  <h2>Orchestrator Flow Diagram</h2>
+  <p class="orch-sub">How events flow through the system, from trigger to output to learning</p>
+
+  <div class="orch-visual">
+
+    <!-- Layer 1: Events -->
+    <div class="orch-event-row">
+      <div class="orch-event">HUBSPOT<br>Deal change</div>
+      <div class="orch-event">HUBSPOT<br>Form submit</div>
+      <div class="orch-event">WEBSITE<br>Chat started</div>
+      <div class="orch-event">SCHEDULE<br>Daily cadence</div>
+      <div class="orch-event">SIGNAL<br>Lead score spike</div>
+      <div class="orch-event">MANUAL<br>Team request</div>
+    </div>
+
+    <div class="orch-arrow"></div>
+    <div class="connector-label" style="margin:2px 0">event triggers</div>
+
+    <!-- Layer 2: Orchestrator -->
+    <div class="orch-core">
+      <h3>ORCHESTRATOR</h3>
+      <div class="orch-core-tasks">
+        <div class="orch-core-task">Classify event</div>
+        <div class="orch-core-task">Select agent(s)</div>
+        <div class="orch-core-task">Pull context from KB</div>
+        <div class="orch-core-task">Route task</div>
+        <div class="orch-core-task">Validate output</div>
+        <div class="orch-core-task">Deliver to channel</div>
+      </div>
+    </div>
+
+    <div class="orch-arrow"></div>
+    <div class="connector-label" style="margin:2px 0">routes to</div>
+
+    <!-- Layer 3: Agents -->
+    <div class="orch-branch-row">
+      <div class="orch-branch">
+        <div class="orch-branch-line"></div>
+        <div class="orch-agent-box" style="border-color:#2E5FA1;">
+          <div class="orch-icon">✍️</div>
+          <h5>Copywriting</h5>
+          <p>Emails, SMS, posts</p>
+        </div>
+      </div>
+      <div class="orch-branch">
+        <div class="orch-branch-line"></div>
+        <div class="orch-agent-box" style="border-color:#34D399;">
+          <div class="orch-icon">💬</div>
+          <h5>Chatbot</h5>
+          <p>Chat, qualify, book</p>
+        </div>
+      </div>
+      <div class="orch-branch">
+        <div class="orch-branch-line"></div>
+        <div class="orch-agent-box" style="border-color:#F59E0B;">
+          <div class="orch-icon">📊</div>
+          <h5>Analyst</h5>
+          <p>Score, analyze, report</p>
+        </div>
+      </div>
+      <div class="orch-branch">
+        <div class="orch-branch-line"></div>
+        <div class="orch-agent-box" style="border-color:#F87171;">
+          <div class="orch-icon">🔄</div>
+          <h5>Recovery</h5>
+          <p>Feedback, win-back</p>
+        </div>
+      </div>
+      <div class="orch-branch">
+        <div class="orch-branch-line"></div>
+        <div class="orch-agent-box" style="border-color:#60A5FA;">
+          <div class="orch-icon">⚙️</div>
+          <h5>Workflow</h5>
+          <p>Automate, trigger</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="orch-arrow" style="margin-top:8px;"></div>
+    <div class="connector-label" style="margin:2px 0">delivers to</div>
+
+    <!-- Layer 4: Outputs -->
+    <div class="orch-output-row">
+      <div class="orch-output">📱 SMS sent</div>
+      <div class="orch-output">📧 Email sent</div>
+      <div class="orch-output">💬 Chat reply</div>
+      <div class="orch-output">📊 Dashboard updated</div>
+      <div class="orch-output">📝 Workflow triggered</div>
+      <div class="orch-output">📋 Task created</div>
+      <div class="orch-output">📅 Meeting booked</div>
+    </div>
+
+    <!-- Layer 5: Feedback loop -->
+    <div class="orch-feedback-loop">
+      <div class="orch-feedback-box">📈 Engagement data (opens, clicks, replies)</div>
+      <div class="orch-feedback-arrow">→</div>
+      <div class="orch-feedback-box">🧠 Analyst Agent learns</div>
+      <div class="orch-feedback-arrow">→</div>
+      <div class="orch-feedback-box">🔄 Orchestrator optimizes routing</div>
+      <div class="orch-feedback-arrow">→</div>
+      <div class="orch-feedback-box">📊 Better results over time</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ROW 5: WHAT WE NEED ===== -->
+<div class="section-label">What we need to make it happen</div>
+<div class="needs-section">
+  <h2>Key Requirements</h2>
+  <div class="needs-grid">
+    <div class="need-card need-infra">
+      <div class="icon">🏗️</div>
+      <h4>Infrastructure</h4>
+      <p>Vector database (Pinecone), LLM API accounts, hosting for agents, HubSpot API access, LangSmith for monitoring</p>
+    </div>
+    <div class="need-card need-data">
+      <div class="icon">📊</div>
+      <h4>Data Preparation</h4>
+      <p>HubSpot data cleanup, SharePoint document organization, brand guidelines documented, past campaign examples compiled</p>
+    </div>
+    <div class="need-card need-team">
+      <div class="icon">👥</div>
+      <h4>Team & Skills</h4>
+      <p>AI/ML engineer to build agents, marketing input for prompts & brand voice, HubSpot admin for workflow setup</p>
+    </div>
+    <div class="need-card need-process">
+      <div class="icon">📋</div>
+      <h4>Process & Strategy</h4>
+      <p>Master prompts per agent, quality review process, compliance guidelines (TCPA/CAN-SPAM), success metrics defined</p>
+    </div>
+  </div>
+  <div class="needs-grid" style="margin-top:20px;">
+    <div class="need-card need-infra">
+      <div class="icon">🔑</div>
+      <h4>API Access</h4>
+      <p>HubSpot API (CRM, Marketing, Sales), Microsoft Graph (SharePoint), LLM APIs (Claude, GPT, Gemini)</p>
+    </div>
+    <div class="need-card need-data">
+      <div class="icon">📝</div>
+      <h4>Content Assets</h4>
+      <p>Brand tone of voice guide, top-performing past emails/SMS, FAQ library, franchise comparison data, success stories</p>
+    </div>
+    <div class="need-card need-team">
+      <div class="icon">✅</div>
+      <h4>Compliance</h4>
+      <p>TCPA compliance for SMS, CAN-SPAM for emails, data privacy policies, opt-out mechanisms, consent management</p>
+    </div>
+    <div class="need-card need-process">
+      <div class="icon">🔄</div>
+      <h4>Feedback Loops</h4>
+      <p>Human review process for AI outputs, performance tracking, A/B testing framework, weekly optimization cycles</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ROW 6: TIMELINE ===== -->
+<div class="section-label">When it happens</div>
+<div class="roadmap">
+  <h2>Implementation Timeline, Phase 1</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-week">WEEKS 1-2</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>Foundation</h4>
+        <p>Set up vector database, define master prompts, start HubSpot integration</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">WEEKS 3-4</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>Core Agents</h4>
+        <p>Build orchestrator, copywriting agent, start chatbot development</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">WEEKS 5-6</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>Specialist Agents</h4>
+        <p>Data analyst, sales recovery, workflow builder agents</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">WEEKS 6-7</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>Integration</h4>
+        <p>HubSpot workflow configuration, connect all systems</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">WEEKS 7-9</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>Test & Launch</h4>
+        <p>QA testing, pilot launch for Early Stage + Close Lost</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">WEEKS 10-12</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>Optimize</h4>
+        <p>Monitor results, A/B test, iterate, prepare Phase 2</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="board-footer">
+  Franchise Grade | AI Agents Vision Board | March 2026<br>
+  <small>To upload to Miro: Open in Chrome → Cmd+P → Save as PDF → Upload PDF to Miro board (it imports each section as an image)</small>
+</div>
+
+</body>
+</html>

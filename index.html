@@ -289,6 +289,332 @@
     background: #D1D5DB;
   }
 
+  /* ===== PHASE 1 ARCHITECTURE (HORIZONTAL) ===== */
+  .p1-arch {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 32px;
+    margin-bottom: 40px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .p1-arch h2 {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+  .p1-arch .p1-subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #6B7280;
+    margin-bottom: 28px;
+  }
+  .p1-arch .p1-subtitle span {
+    background: #FEF3C7;
+    color: #92400E;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-left: 6px;
+  }
+
+  /* Top triggers */
+  .p1-triggers {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .p1-trigger {
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #92400E;
+    text-align: center;
+  }
+  .p1-trigger small { display: block; font-weight: 400; font-size: 10px; margin-top: 2px; color: #B45309; }
+
+  /* Human orchestrator */
+  .p1-human-box {
+    background: linear-gradient(135deg, #0A1929, #0A2463);
+    border-radius: 14px;
+    padding: 18px 32px;
+    color: white;
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 6px;
+  }
+  .p1-human-box h3 { font-size: 17px; font-weight: 800; letter-spacing: 1px; }
+  .p1-human-box .sub { font-size: 11px; opacity: 0.75; margin-top: 4px; }
+  .p1-human-badge {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Main horizontal layout */
+  .p1-main {
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    gap: 0;
+    align-items: stretch;
+    margin-top: 10px;
+  }
+
+  /* Left column: sources + knowledge */
+  .p1-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .p1-left-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #9CA3AF;
+    margin-bottom: 4px;
+  }
+  .p1-source {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .p1-source .conn-tag {
+    font-size: 8px;
+    background: #DBEAFE;
+    color: #1E40AF;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .p1-kb-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .p1-kb {
+    background: linear-gradient(135deg, #0F766E, #14B8A6);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: white;
+    text-align: center;
+  }
+  .p1-kb h4 { font-size: 12px; font-weight: 700; }
+  .p1-kb p { font-size: 9px; opacity: 0.8; margin-top: 2px; }
+
+  /* Center column: agents */
+  .p1-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 24px;
+    position: relative;
+  }
+  .p1-flow-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #9CA3AF;
+    margin: 8px 0 6px;
+  }
+  .p1-agents-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .p1-agent {
+    width: 135px;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 2px solid;
+    background: white;
+    position: relative;
+  }
+  .p1-agent .icon { font-size: 24px; margin-bottom: 6px; }
+  .p1-agent h4 { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+  .p1-agent p { font-size: 9px; color: #6B7280; line-height: 1.3; }
+  .p1-agent .llm-tag {
+    font-size: 8px;
+    color: white;
+    background: #0A2463;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 6px;
+    display: inline-block;
+  }
+  .p1-agent-copy { border-color: #2E5FA1; }
+  .p1-agent-chat { border-color: #34D399; }
+  .p1-agent-data { border-color: #F59E0B; }
+  .p1-agent-recovery { border-color: #F87171; }
+  .p1-agent-strategy { border-color: #4A7DB8; }
+  .p1-agent-workflow { border-color: #60A5FA; }
+
+  /* Right column: outputs */
+  .p1-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+  }
+  .p1-right-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #9CA3AF;
+    margin-bottom: 4px;
+  }
+  .p1-output {
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .p1-output .conn-tag {
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .p1-out-sms { background: #F0FDF4; border: 1px solid #86EFAC; color: #166534; }
+  .p1-out-email { background: #DBEAFE; border: 1px solid #93C5FD; color: #1E40AF; }
+  .p1-out-chat { background: #F0FDF4; border: 1px solid #86EFAC; color: #166534; }
+  .p1-out-dash { background: #FEF3C7; border: 1px solid #FDE68A; color: #92400E; }
+  .p1-out-wf { background: #DBEAFE; border: 1px solid #93C5FD; color: #1E40AF; }
+  .p1-out-social { background: #F3E8FF; border: 1px solid #D8B4FE; color: #6B21A8; }
+  .p1-out-pdf { background: #FDF2F8; border: 1px solid #FBCFE8; color: #9D174D; }
+
+  /* Arrows between columns */
+  .p1-arrow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .p1-arrow-h {
+    font-size: 20px;
+    color: #D1D5DB;
+    line-height: 1;
+  }
+  .p1-arrow-label {
+    font-size: 9px;
+    color: #9CA3AF;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  /* Connection legend */
+  .p1-legend {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .p1-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #6B7280;
+  }
+  .p1-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+  .p1-legend-mcp { background: #DBEAFE; border: 1px solid #93C5FD; }
+  .p1-legend-n8n { background: #FDE68A; border: 1px solid #F59E0B; }
+  .p1-legend-api { background: #D1FAE5; border: 1px solid #34D399; }
+  .p1-legend-human { background: #E8EEF6; border: 1px solid #0A2463; }
+
+  /* Single AI note */
+  .p1-ai-note {
+    background: linear-gradient(135deg, #0A2463, #1B4B8A);
+    border-radius: 12px;
+    padding: 16px 24px;
+    color: white;
+    margin-top: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .p1-ai-note .icon { font-size: 24px; flex-shrink: 0; }
+  .p1-ai-note h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .p1-ai-note p { font-size: 11px; opacity: 0.85; line-height: 1.5; }
+  .p1-ai-note .highlight {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  /* Down arrow centered */
+  .p1-arrow-down-center {
+    width: 2px;
+    height: 24px;
+    background: #D1D5DB;
+    margin: 0 auto;
+    position: relative;
+  }
+  .p1-arrow-down-center::after {
+    content: "▼";
+    position: absolute;
+    bottom: -10px;
+    left: -6px;
+    color: #D1D5DB;
+    font-size: 14px;
+  }
+
+  .p1-delegates-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9CA3AF;
+    text-align: center;
+    margin: 2px 0 8px;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+  }
+
   /* ===== PHASES ROW ===== */
   .phases-row {
     display: flex;
@@ -817,8 +1143,164 @@
   </div>
 </div>
 
-<!-- ===== ROW 2: SYSTEM ARCHITECTURE ===== -->
-<div class="section-label">How the system works</div>
+<!-- ===== ROW 2A: PHASE 1 ARCHITECTURE (HUMAN-LED) ===== -->
+<div class="section-label">Phase 1: How the system works (human-led, crawl stage)</div>
+<div class="p1-arch">
+  <h2>Phase 1 Architecture: Human-Led AI Operations</h2>
+  <div class="p1-subtitle">Staff routes tasks to AI tools, validates every output, and delivers to channels <span>CRAWL STAGE</span></div>
+
+  <!-- Triggers -->
+  <div class="p1-triggers">
+    <div class="p1-trigger">HubSpot Event<small>deal change, form submit</small></div>
+    <div class="p1-trigger">Scheduled Task<small>daily, weekly cadence</small></div>
+    <div class="p1-trigger">User Request<small>advisor, marketing team</small></div>
+    <div class="p1-trigger">Website Visitor<small>chat initiated</small></div>
+  </div>
+
+  <div class="p1-arrow-down-center"></div>
+
+  <!-- Human Orchestrator -->
+  <div class="p1-human-box">
+    <h3>STAFF TEAM FG</h3>
+    <div class="sub">Routes tasks to the right AI tool, validates quality, and approves all outputs before delivery</div>
+    <div class="p1-human-badge">HUMAN-IN-THE-LOOP</div>
+  </div>
+
+  <div class="p1-delegates-label">delegates to</div>
+
+  <!-- 3-column horizontal layout -->
+  <div class="p1-main">
+
+    <!-- LEFT: Data Sources + Knowledge -->
+    <div class="p1-left">
+      <div class="p1-left-label">Fed by</div>
+      <div class="p1-source">📋 HubSpot CRM <span class="conn-tag" style="background:#D1FAE5;color:#065F46;">NATIVE</span></div>
+      <div class="p1-source">📁 SharePoint <span class="conn-tag">MCP</span></div>
+      <div class="p1-source">🌐 Website <span class="conn-tag">MCP</span></div>
+      <div class="p1-source">📄 FDD Database <span class="conn-tag">MCP</span></div>
+      <div class="p1-source">📧 Email Templates <span class="conn-tag" style="background:#FDE68A;color:#92400E;">MANUAL</span></div>
+      <div class="p1-source">🎨 Brand Guidelines <span class="conn-tag" style="background:#FDE68A;color:#92400E;">MANUAL</span></div>
+
+      <div class="p1-kb-stack">
+        <div class="p1-left-label" style="margin-top:6px;">Knowledge Layer</div>
+        <div class="p1-kb">
+          <h4>RAG Pipeline</h4>
+          <p>Hybrid search + reranking for accurate context</p>
+        </div>
+        <div class="p1-kb">
+          <h4>Knowledge Graph</h4>
+          <p>Franchise ↔ Candidate ↔ Advisor relationships</p>
+        </div>
+        <div class="p1-kb">
+          <h4>Vector Database</h4>
+          <p>Semantic search across all company knowledge</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER: AI Tools (the actual 4 AIs) -->
+    <div class="p1-center">
+      <div class="p1-flow-label">All agents query ←</div>
+      <div class="p1-agents-row">
+        <div class="p1-agent p1-agent-copy">
+          <div class="icon">✍️</div>
+          <h4>Claude</h4>
+          <p>Copywriting, strategy, analysis, feedback emails, SMS drafts, social posts</p>
+          <div class="llm-tag">Anthropic API + MCP</div>
+        </div>
+        <div class="p1-agent p1-agent-chat">
+          <div class="icon">💬</div>
+          <h4>HubSpot Breeze</h4>
+          <p>Website chat, lead qualification, email sequences, workflow automation</p>
+          <div class="llm-tag" style="background:#059669;">Native HubSpot</div>
+        </div>
+        <div class="p1-agent p1-agent-data">
+          <div class="icon">🤖</div>
+          <h4>OpenAI</h4>
+          <p>Chatbot conversations, data analysis, content generation, research</p>
+          <div class="llm-tag" style="background:#6B21A8;">OpenAI API</div>
+        </div>
+        <div class="p1-agent p1-agent-recovery">
+          <div class="icon">📱</div>
+          <h4>SalesMessages AI</h4>
+          <p>SMS automation, text conversations, lead re-engagement, instant responses</p>
+          <div class="llm-tag" style="background:#DC2626;">HubSpot Integrated</div>
+        </div>
+      </div>
+      <div class="p1-flow-label" style="margin-top:12px;">→ Deliver to</div>
+    </div>
+
+    <!-- RIGHT: Outputs -->
+    <div class="p1-right">
+      <div class="p1-right-label">Agents deliver to</div>
+      <div class="p1-right-label" style="font-size:8px;color:#6B7280;margin-top:-4px;">Through MCP / N8N / Native / API</div>
+      <div class="p1-output p1-out-sms">📱 SMS Messages <span class="conn-tag" style="background:#D1FAE5;color:#065F46;">SALESMSG</span></div>
+      <div class="p1-output p1-out-email">📧 Email Sequences <span class="conn-tag" style="background:#D1FAE5;color:#065F46;">HUBSPOT</span></div>
+      <div class="p1-output p1-out-chat">💬 Website Chat <span class="conn-tag" style="background:#D1FAE5;color:#065F46;">BREEZE</span></div>
+      <div class="p1-output p1-out-dash">📊 Dashboards <span class="conn-tag" style="background:#D1FAE5;color:#065F46;">HUBSPOT</span></div>
+      <div class="p1-output p1-out-wf">📝 HubSpot Workflows <span class="conn-tag" style="background:#D1FAE5;color:#065F46;">NATIVE</span></div>
+      <div class="p1-output p1-out-social">📱 Social Media <span class="conn-tag" style="background:#FDE68A;color:#92400E;">MANUAL</span></div>
+      <div class="p1-output p1-out-pdf">📄 PDF Lead Magnets <span class="conn-tag" style="background:#FDE68A;color:#92400E;">MANUAL</span></div>
+    </div>
+
+  </div>
+
+  <!-- Connection Legend -->
+  <div class="p1-legend">
+    <div class="p1-legend-item"><div class="p1-legend-dot p1-legend-mcp"></div> MCP Server (Claude reads/writes)</div>
+    <div class="p1-legend-item"><div class="p1-legend-dot p1-legend-api"></div> Native Integration (built-in)</div>
+    <div class="p1-legend-item"><div class="p1-legend-dot p1-legend-n8n"></div> Manual (human uploads/pastes)</div>
+    <div class="p1-legend-item"><div class="p1-legend-dot p1-legend-human"></div> Human Validated (all outputs)</div>
+  </div>
+
+  <!-- How Connections Work -->
+  <div class="p1-ai-note">
+    <div class="icon">🔗</div>
+    <div>
+      <h4>How Each AI Connects to Your Data</h4>
+      <p>
+        <span class="highlight">Claude</span> connects via MCP servers to HubSpot (official @hubspot/mcp-server), SharePoint (Microsoft Graph API), and Website. Reads CRM data, documents, and brand guidelines directly. Master prompts ensure voice consistency.<br>
+        <span class="highlight">Breeze</span> is native to HubSpot Enterprise: already has full access to CRM, deals, contacts, emails, and workflows. No setup needed.<br>
+        <span class="highlight">OpenAI</span> connects via API for chatbot and analysis tasks. Fed context through system prompts with your brand voice + RAG pipeline data.<br>
+        <span class="highlight">SalesMessages AI</span> is already integrated with HubSpot. Triggers from workflows, sends/receives SMS, logs to CRM automatically.
+      </p>
+    </div>
+  </div>
+
+  <!-- Master Prompt Strategy -->
+  <div class="p1-ai-note" style="background: linear-gradient(135deg, #0F766E, #14B8A6);">
+    <div class="icon">📋</div>
+    <div>
+      <h4>Master Prompt System: One Voice Across All AIs</h4>
+      <p>
+        A centralized <span class="highlight">Master Prompt Excel</span> serves as the single source of truth. It contains modular blocks:<br>
+        <span class="highlight">Core Identity</span> (company context, values, mission) → same across ALL tools<br>
+        <span class="highlight">Voice & Tone</span> (brand voice rules, channel-specific tone scales) → same across ALL tools<br>
+        <span class="highlight">Role Block</span> (specific instructions per AI tool) → customized per tool<br>
+        <span class="highlight">Task Block</span> (specific instructions per use case) → customized per workflow<br>
+        <span class="highlight">Guardrails</span> (compliance, TCPA, CAN-SPAM, things never to say) → same across ALL tools<br>
+        Each AI gets its adapted version, but the core identity and voice remain identical. Updated monthly by the team.
+      </p>
+    </div>
+  </div>
+
+  <!-- Crawl-Walk-Run -->
+  <div class="p1-ai-note" style="background: linear-gradient(135deg, #92400E, #D97706);">
+    <div class="icon">🚶</div>
+    <div>
+      <h4>Crawl → Walk → Run Methodology</h4>
+      <p>
+        <span class="highlight">CRAWL (Weeks 1-4)</span> AI drafts, human reviews and edits every output before sending. Build prompt library. Test with small batches. Track what works.<br>
+        <span class="highlight">WALK (Months 2-3)</span> Expand to more use cases. AI gets more autonomy on proven tasks (e.g., Breeze chat runs 24/7, SalesMessages auto-responds). Humans review exceptions.<br>
+        <span class="highlight">RUN (Months 4+)</span> Full automation on validated workflows. Humans supervise strategy, edge cases, and optimization. AI orchestrates end-to-end.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== ROW 2B: FULL VISION ARCHITECTURE ===== -->
+<div class="section-label">Full vision architecture (Phase 2+)</div>
 <div class="architecture">
   <h2>Multi-Agent System Architecture</h2>
   <div class="arch-flow">
@@ -928,32 +1410,33 @@
   </div>
 </div>
 
-<!-- ===== ROW 3: LLM RESEARCH NOTES ===== -->
-<div class="section-label">Research note</div>
+<!-- ===== ROW 3: AI TOOLS & CONNECTIONS ===== -->
+<div class="section-label">Our AI stack and how they connect</div>
 <div class="research-strip">
   <div>
-    <h3>Multi-LLM Strategy</h3>
+    <h3>Phase 1 AI Stack</h3>
     <div class="note">
-      Each agent uses the best LLM for its specific task. This optimizes both quality and cost.
-      Not every task needs the most expensive model; we route intelligently.
+      Four AI tools, each with its strength. Human team routes tasks to the right tool
+      and validates every output before delivery. One master prompt system keeps voice consistent.
     </div>
     <div class="examples">
-      <div class="ex-pill">Claude → best for copywriting & reasoning</div>
-      <div class="ex-pill">GPT-4o → best for fast chatbots</div>
-      <div class="ex-pill">Gemini → best for data analysis</div>
-      <div class="ex-pill">Midjourney → best for visuals</div>
+      <div class="ex-pill">Claude → copywriting, strategy, analysis (MCP to HubSpot + SharePoint)</div>
+      <div class="ex-pill">Breeze → chat, email sequences, workflows (native HubSpot)</div>
+      <div class="ex-pill">OpenAI → chatbot, research, content (API)</div>
+      <div class="ex-pill">SalesMessages AI → SMS automation (HubSpot integrated)</div>
     </div>
   </div>
   <div style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 32px;">
-    <h3>Framework</h3>
+    <h3>Connections</h3>
     <div class="note">
-      Built on LangGraph for workflow orchestration + Claude Agent SDK for tool-use agents.
-      All agents share a unified knowledge base via RAG so they stay aligned with company data.
+      Claude connects via MCP servers (@hubspot/mcp-server + Microsoft Graph for SharePoint).
+      Breeze and SalesMessages are already native to HubSpot Enterprise. No extra setup needed.
     </div>
     <div class="examples">
-      <div class="ex-pill">LangGraph → workflow graphs</div>
-      <div class="ex-pill">Pinecone → vector storage</div>
-      <div class="ex-pill">Neo4j → relationship mapping</div>
+      <div class="ex-pill">HubSpot MCP → @hubspot/mcp-server (official beta)</div>
+      <div class="ex-pill">SharePoint MCP → Microsoft Graph API</div>
+      <div class="ex-pill">N8N → workflow automation middleware (Phase 2)</div>
+      <div class="ex-pill">Master Prompts → centralized Excel, modular blocks</div>
     </div>
   </div>
 </div>
